@@ -53,13 +53,27 @@ class FavoritesFragment : Fragment() {
                         val id = doc.getLong("id")?.toInt() ?: 0
                         val img = doc.getString("imageUrl") ?: ""
 
-                        // Reconstructing Hero object with dummy data for non-stored fields
+                        val powerstatsDoc = doc.get("powerstats") as? Map<*, *>
+                        val intelligence = (powerstatsDoc?.get("intelligence") as? Long)?.toInt() ?: 0
+                        val strength = (powerstatsDoc?.get("strength") as? Long)?.toInt() ?: 0
+                        val speed = (powerstatsDoc?.get("speed") as? Long)?.toInt() ?: 0
+                        val durability = (powerstatsDoc?.get("durability") as? Long)?.toInt() ?: 0
+                        val power = (powerstatsDoc?.get("power") as? Long)?.toInt() ?: 0
+                        val combat = (powerstatsDoc?.get("combat") as? Long)?.toInt() ?: 0
+
+                        val biographyDoc = doc.get("biography") as? Map<*, *>
+                        val fullName = biographyDoc?.get("fullName") as? String ?: "Unknown"
+                        val placeOfBirth = biographyDoc?.get("placeOfBirth") as? String ?: "Unknown"
+                        val firstAppearance = biographyDoc?.get("firstAppearance") as? String ?: "Unknown"
+                        val publisher = biographyDoc?.get("publisher") as? String ?: "Unknown"
+                        val alignment = biographyDoc?.get("alignment") as? String ?: "Unknown"
+
                         val hero = Hero(
                             id = id,
                             name = name,
                             images = HeroImages(sm = img),
-                            powerstats = PowerStats(0, 0, 0, 0, 0, 0),
-                            biography = Biography("", "", "", "", alignment = "")
+                            powerstats = PowerStats(intelligence, strength, speed, durability, power, combat),
+                            biography = Biography(fullName, placeOfBirth, firstAppearance, publisher, alignment)
                         )
                         favList.add(hero)
                     }

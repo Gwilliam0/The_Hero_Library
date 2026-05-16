@@ -15,7 +15,6 @@ class HeroAdapter(var context: Context, var dataList: List<Hero>):
     RecyclerView.Adapter<HeroAdapter.MyHolder>() {
 
     class MyHolder ( var view: View): RecyclerView.ViewHolder(view) {
-
         lateinit var nameText: TextView
         lateinit var imageItem: ImageView
 
@@ -23,7 +22,6 @@ class HeroAdapter(var context: Context, var dataList: List<Hero>):
             nameText = view.findViewById(R.id.name_item)
             imageItem = view.findViewById(R.id.image_item)
         }
-
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyHolder {
